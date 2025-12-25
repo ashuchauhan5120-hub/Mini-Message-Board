@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Board</title>
+</head>
+
+<body>
+    <div>
+        <h1>
+            <%= title %>
+        </h1>
+        <div>
+            <% messages.forEach(m=> {%>
+                <span><strong>User: </strong>
+                    <%= m.user %>
+                </span>
+                <p><strong>Text: </strong>
+                    <%= m.text %>
+                </p>
+                <p><strong>Date: </strong>
+                    <%= m.added %>
+                </p>
+                <div>
+                    <button><a href="/message/<%= m.id %>">Open</a></button>
+                </div>
+                <% }); %>
+                    <a href="/new">add new messages</a>
+        </div>
+    </div>
+
+    <script>
+        async function getDetails(e, btn) {
+            const id = btn.dataset.id;
+
+        }
+    </script>
+</body>
+
+</html>
